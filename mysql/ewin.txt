@@ -1,0 +1,179 @@
+create database Erwin
+use Erwin
+CREATE TABLE Artefacto
+(
+	codArt               CHAR(18) NOT NULL,
+	descripcion          CHAR(18) NOT NULL,
+	precion              CHAR(18) NOT NULL,
+	stock                CHAR(18) NOT NULL,
+	linea                CHAR(18) NOT NULL,
+	modelo               CHAR(18) NOT NULL,
+	codFabricante        CHAR(18) NOT NULL
+);
+
+
+
+ALTER TABLE Artefacto
+ADD PRIMARY KEY (codArt);
+
+
+
+CREATE TABLE Boleta
+(
+	nroBoleta            CHAR(18) NOT NULL,
+	fechaEmision         CHAR(18) NOT NULL,
+	situacion            CHAR(18) NOT NULL,
+	total                CHAR(18) NOT NULL,
+	codClie              CHAR(18) NOT NULL,
+	nroNP                CHAR(18) NOT NULL
+);
+
+
+
+ALTER TABLE Boleta
+ADD PRIMARY KEY (nroBoleta);
+
+
+
+CREATE TABLE Cliente
+(
+	codClie              CHAR(18) NOT NULL,
+	nombreClie           CHAR(18) NOT NULL,
+	apellidosClie        CHAR(18) NOT NULL,
+	direccionClie        CHAR(18) NOT NULL,
+	telefonoClie         CHAR(18) NOT NULL,
+	emailClie            CHAR(18) NOT NULL,
+	ricClie              CHAR(18) NOT NULL,
+	dniClie              CHAR(18) NOT NULL
+);
+
+
+
+ALTER TABLE Cliente
+ADD PRIMARY KEY (codClie);
+
+
+
+CREATE TABLE DetalleBoleta
+(
+	descripcion          CHAR(18) NOT NULL,
+	cantidad             CHAR(18) NOT NULL,
+	precio               CHAR(18) NOT NULL,
+	monto                CHAR(18) NOT NULL,
+	codArt               CHAR(18) NOT NULL,
+	nroBoleta            CHAR(18) NOT NULL
+);
+
+
+
+ALTER TABLE DetalleBoleta
+ADD PRIMARY KEY (codArt,nroBoleta);
+
+
+
+CREATE TABLE DetalleFactura
+(
+	descripcion          CHAR(18) NOT NULL,
+	precio               CHAR(18) NOT NULL,
+	cantidad             CHAR(18) NOT NULL,
+	monto                CHAR(18) NOT NULL,
+	codArt               CHAR(18) NOT NULL,
+	NroFactura           CHAR(18) NOT NULL
+);
+
+
+
+ALTER TABLE DetalleFactura
+ADD PRIMARY KEY (codArt,NroFactura);
+
+
+
+CREATE TABLE DetalleNotaPed
+(
+	descripcion          CHAR(18) NOT NULL,
+	cantidad             CHAR(18) NOT NULL,
+	precio               CHAR(18) NOT NULL,
+	monto                CHAR(18) NOT NULL,
+	codArt               CHAR(18) NOT NULL,
+	nroNP                CHAR(18) NOT NULL
+);
+
+
+
+ALTER TABLE DetalleNotaPed
+ADD PRIMARY KEY (codArt,nroNP);
+
+
+
+CREATE TABLE Fabricante
+(
+	codFabricante        CHAR(18) NOT NULL,
+	nombreFabric         CHAR(18) NOT NULL,
+	procendencia         CHAR(18) NOT NULL,
+	direccionLocal       CHAR(18) NOT NULL,
+	telefonoLocal        CHAR(18) NOT NULL,
+	emailFabric          CHAR(18) NOT NULL,
+	contacto             CHAR(18) NOT NULL
+);
+
+
+
+ALTER TABLE Fabricante
+ADD PRIMARY KEY (codFabricante);
+
+
+
+CREATE TABLE Factura
+(
+	NroFactura           CHAR(18) NOT NULL,
+	FechaEmision         CHAR(18) NOT NULL,
+	Situacionb           CHAR(18) NOT NULL,
+	subtotal             CHAR(18) NOT NULL,
+	IGV                  CHAR(18) NOT NULL,
+	Total                CHAR(18) NOT NULL
+);
+
+
+
+ALTER TABLE Factura
+ADD PRIMARY KEY (NroFactura);
+
+
+
+CREATE TABLE NotaPedido
+(
+	fechaEmision         CHAR(18) NOT NULL,
+	Situacion            CHAR(18) NOT NULL,
+	motivoCancelado      CHAR(18) NOT NULL,
+	fechaEntrega         CHAR(18) NOT NULL,
+	codVend              CHAR(18) NOT NULL,
+	nroNP                CHAR(18) NOT NULL
+);
+
+
+
+ALTER TABLE NotaPedido
+ADD PRIMARY KEY (nroNP);
+
+
+
+CREATE TABLE Vendedor
+(
+	codVend              CHAR(18) NOT NULL,
+	nombreVend           CHAR(18) NOT NULL,
+	apellidosVend        CHAR(18) NOT NULL,
+	direccionVend        CHAR(18) NOT NULL,
+	telefenoVend         CHAR(18) NOT NULL,
+	dniVend              CHAR(18) NOT NULL,
+	emailVend            CHAR(18) NOT NULL,
+	sueldoVend           CHAR(18) NOT NULL,
+	fechaIngreso         CHAR(18) NOT NULL
+);
+
+
+
+ALTER TABLE Vendedor
+ADD PRIMARY KEY (codVend);
+
+
+
